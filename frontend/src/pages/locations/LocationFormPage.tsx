@@ -37,7 +37,8 @@ export default function LocationFormPage() {
               <option value="building">Building</option>
               <option value="floor">Floor</option>
               <option value="room">Room</option>
-              <option value="warehouse">Warehouse</option>
+              <option value="site">Site</option>
+              <option value="area">Area</option>
               <option value="site">Site</option>
               <option value="other">Other</option>
             </select></div>

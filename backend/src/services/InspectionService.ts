@@ -97,7 +97,7 @@ export class InspectionService {
 
     await inspection.update({
       status: 'completed',
-      completedAt: new Date(),
+      completedDate: new Date(),
       result: data.result,
       notes: data.notes,
     });

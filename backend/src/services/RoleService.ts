@@ -33,7 +33,7 @@ export class RoleService {
 
     if (permissions && permissions.length > 0) {
       const permRecords = await Permission.findAll({ where: { id: permissions } });
-      await role.setPermissions(permRecords);
+      await (role as any).setPermissions(permRecords);
     }
 
     await AuditService.log(organizationId, userId, 'create', 'Role', role.id, null, data);
@@ -51,7 +51,7 @@ export class RoleService {
 
     if (permissions) {
       const permRecords = await Permission.findAll({ where: { id: permissions } });
-      await role.setPermissions(permRecords);
+      await (role as any).setPermissions(permRecords);
     }
 
     await AuditService.log(organizationId, userId, 'update', 'Role', id, oldValues, data);

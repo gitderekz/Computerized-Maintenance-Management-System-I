@@ -53,8 +53,8 @@ export class InventoryService {
       type: 'adjusted',
       quantity: data.quantity || 0,
       reference: 'Initial stock',
-      performedBy: userId,
-    });
+      userId: userId,
+    } as any);
 
     await AuditService.log(organizationId, userId, 'create', 'InventoryPart', part.id, null, data);
     return part;
@@ -96,13 +96,13 @@ export class InventoryService {
 
     await InventoryTransaction.create({
       partId: id,
-      type: type === 'add' ? 'receipt' : 'issue',
+      type: type === 'add' ? 'received' : 'issued',
       quantity: type === 'add' ? quantity : -quantity,
       quantityBefore: oldQuantity,
       quantityAfter: newQuantity,
       reference: reference || 'Manual adjustment',
-      performedBy: userId,
-    });
+      userId: userId,
+    } as any);
 
     await AuditService.log(organizationId, userId, 'stock_adjust', 'InventoryPart', id, 
       { quantity: oldQuantity }, { quantity: newQuantity });

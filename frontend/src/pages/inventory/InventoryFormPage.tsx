@@ -21,9 +21,9 @@ export default function InventoryFormPage() {
         setForm({
           name: p.name, partNumber: p.partNumber, description: p.description || '',
           category: p.category || '', manufacturer: p.manufacturer || '',
-          unit: p.unit || 'piece', quantity: p.quantity || 0,
-          minimumStock: p.minimumStock || 0, maximumStock: p.maximumStock || 0,
-          reorderLevel: p.reorderLevel || 0, unitCost: p.unitCost || 0,
+          unit: p.unit || 'piece', quantity: parseFloat(p.quantity || 0),
+          minimumStock: parseFloat(p.minimumStock || 0), maximumStock: parseFloat(p.maximumStock || 0),
+          reorderLevel: parseFloat(p.reorderLevel || 0), unitCost: parseFloat(p.unitCost || 0),
           storageLocation: p.storageLocation || '',
         });
       }).catch(() => toast.error('Failed to load part'));

@@ -62,7 +62,9 @@ export class AuthService {
       userId: user.id,
       token: refreshToken,
       expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000), // 7 days
-    });
+      revoked: false,
+      revokedAt: null,
+    } as any);
 
     await user.update({ lastLoginAt: new Date() });
     await this.recordLogin(user.id, ipAddress, userAgent, true);

@@ -7,7 +7,7 @@ interface LocationAttributes {
   parentId: number | null;
   name: string;
   code: string;
-  type: 'site' | 'building' | 'floor' | 'room' | 'area' | 'other';
+  type: 'site' | 'building' | 'floor' | 'room' | 'area' | 'warehouse' | 'other';
   description: string;
   address: string;
   city: string;
@@ -30,7 +30,7 @@ class Location extends Model<LocationAttributes, LocationCreationAttributes> imp
   public parentId!: number | null;
   public name!: string;
   public code!: string;
-  public type!: 'site' | 'building' | 'floor' | 'room' | 'area' | 'other';
+  public type!: 'site' | 'building' | 'floor' | 'room' | 'area' | 'warehouse' | 'other';
   public description!: string;
   public address!: string;
   public city!: string;
@@ -78,7 +78,7 @@ Location.init(
       allowNull: false,
     },
     type: {
-      type: DataTypes.ENUM('site', 'building', 'floor', 'room', 'area', 'other'),
+      type: DataTypes.ENUM('site', 'building', 'floor', 'room', 'area', 'warehouse', 'other'),
       allowNull: false,
       defaultValue: 'other',
     },

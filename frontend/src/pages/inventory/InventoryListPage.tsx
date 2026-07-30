@@ -26,12 +26,14 @@ export default function InventoryListPage() {
   const columns = [
     { key: 'partNumber', label: 'Part #' },
     { key: 'name', label: 'Name' },
-    { key: 'quantity', label: 'Qty', render: (v: number, row: any) => {
-      const isLow = v <= (row.minimumStock || 0);
-      return <span className={isLow ? 'text-red-600 font-medium' : ''}>{v}</span>;
+    { key: 'quantity', label: 'Qty', render: (v: any, row: any) => {
+      const qty = parseFloat(v || 0);
+      const minStock = parseFloat(row.minimumStock || 0);
+      const isLow = qty <= minStock;
+      return <span className={isLow ? 'text-red-600 font-medium' : ''}>{qty}</span>;
     }},
     { key: 'minimumStock', label: 'Min Stock' },
-    { key: 'unitCost', label: 'Unit Cost', render: (v: number) => `$${v?.toFixed(2) || '0.00'}` },
+    { key: 'unitCost', label: 'Unit Cost', render: (v: any) => `$${parseFloat(v || 0).toFixed(2)}` },
     { key: 'storageLocation', label: 'Location', render: (v: string) => v || '-' },
   ];
 

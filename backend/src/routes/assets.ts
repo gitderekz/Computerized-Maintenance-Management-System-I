@@ -12,7 +12,6 @@ router.get('/stats', requirePermission('assets.view'), AssetController.getStats)
 router.get('/:id', requirePermission('assets.view'), AssetController.getById);
 router.post('/', requirePermission('assets.create'), validate([
   { field: 'name', required: true },
-  { field: 'type', required: true },
 ]), AssetController.create);
 router.put('/:id', requirePermission('assets.edit'), AssetController.update);
 router.delete('/:id', requirePermission('assets.delete'), AssetController.delete);

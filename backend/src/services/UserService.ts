@@ -56,7 +56,7 @@ export class UserService {
 
     if (roles && roles.length > 0) {
       const roleRecords = await Role.findAll({ where: { id: roles } });
-      await user.setRoles(roleRecords);
+      await (user as any).setRoles(roleRecords);
     }
 
     await AuditService.log(organizationId, userId, 'create', 'User', user.id, null, data);
@@ -73,7 +73,7 @@ export class UserService {
 
     if (roles) {
       const roleRecords = await Role.findAll({ where: { id: roles } });
-      await user.setRoles(roleRecords);
+      await (user as any).setRoles(roleRecords);
     }
 
     await AuditService.log(organizationId, userId, 'update', 'User', id, oldValues, data);

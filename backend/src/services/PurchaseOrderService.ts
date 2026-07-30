@@ -22,7 +22,7 @@ export class PurchaseOrderService {
     const { rows, count } = await PurchaseOrder.findAndCountAll({
       where,
       include: [
-        { association: 'vendor', attributes: ['id', 'name'] },
+        { association: 'vendor', attributes: ['id', 'company'] },
         { association: 'items', separate: true },
       ],
       order: [[sortBy, sortOrder]],
@@ -60,6 +60,9 @@ export class PurchaseOrderService {
       const orderItems = items.map((item: any) => ({
         ...item,
         purchaseOrderId: po.id,
+        description: item.description || item.partId ? 'Part order' : 'Item',
+        unitPrice: item.unitCost || item.unitPrice || 0,
+        totalPrice: (item.unitCost || item.unitPrice || 0) * (item.quantity || 0),
       }));
       await PurchaseOrderItem.bulkCreate(orderItems);
     }
@@ -81,6 +84,9 @@ export class PurchaseOrderService {
       const orderItems = items.map((item: any) => ({
         ...item,
         purchaseOrderId: id,
+        description: item.description || item.partId ? 'Part order' : 'Item',
+        unitPrice: item.unitCost || item.unitPrice || 0,
+        totalPrice: (item.unitCost || item.unitPrice || 0) * (item.quantity || 0),
       }));
       await PurchaseOrderItem.bulkCreate(orderItems);
     }
@@ -103,7 +109,7 @@ export class PurchaseOrderService {
     if (!po) throw new NotFoundError('Purchase Order');
     if (po.status !== 'draft') throw new BusinessRuleError('Only draft orders can be submitted');
 
-    await po.update({ status: 'pending_approval', submittedAt: new Date() });
+    await po.update({ status: 'pending_approval', submittedAt: new Date() } as any);
     await AuditService.log(organizationId, userId, 'submit', 'PurchaseOrder', id, { status: 'draft' }, { status: 'pending_approval' });
     return po;
   }
@@ -111,7 +117,7 @@ export class PurchaseOrderService {
   static async approve(id: number, userId: number, organizationId: number) {
     const po = await PurchaseOrder.findOne({ where: { id, organizationId } });
     if (!po) throw new NotFoundError('Purchase Order');
-    if (po.status !== 'submitted') throw new BusinessRuleError('Only submitted orders can be approved');
+    if (po.status !== 'pending_approval') throw new BusinessRuleError('Only submitted orders can be approved');
 
     await po.update({ status: 'approved', approvedBy: userId, approvedAt: new Date() });
     await AuditService.log(organizationId, userId, 'approve', 'PurchaseOrder', id, { status: 'pending_approval' }, { status: 'approved' });
@@ -126,7 +132,7 @@ export class PurchaseOrderService {
     if (!po) throw new NotFoundError('Purchase Order');
     if (po.status !== 'approved') throw new BusinessRuleError('Only approved orders can be received');
 
-    await po.update({ status: 'received', receivedAt: new Date() as any });
+    await po.update({ status: 'received', receivedAt: new Date() } as any);
 
     // Update inventory quantities
     const items = po.get('items') as any[];

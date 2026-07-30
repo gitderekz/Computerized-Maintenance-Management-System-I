@@ -15,7 +15,9 @@ export class NotificationService {
       title,
       message,
       data,
-    });
+      isRead: false,
+      readAt: null,
+    } as any);
 
     // Send real-time notification via WebSocket
     try {
