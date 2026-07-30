@@ -20,6 +20,9 @@ import LocationFormPage from './pages/locations/LocationFormPage';
 import VendorListPage from './pages/vendors/VendorListPage';
 import VendorFormPage from './pages/vendors/VendorFormPage';
 import PurchaseOrderListPage from './pages/procurement/PurchaseOrderListPage';
+import PurchaseOrderFormPage from './pages/procurement/PurchaseOrderFormPage';
+import PurchaseOrderDetailPage from './pages/procurement/PurchaseOrderDetailPage';
+import InventoryLowStockPage from './pages/inventory/InventoryLowStockPage';
 import PreventiveScheduleListPage from './pages/maintenance/PreventiveScheduleListPage';
 import PreventiveScheduleFormPage from './pages/maintenance/PreventiveScheduleFormPage';
 import InspectionListPage from './pages/maintenance/InspectionListPage';
@@ -80,6 +83,7 @@ function App() {
           
           {/* Inventory */}
           <Route path="inventory" element={<InventoryListPage />} />
+          <Route path="inventory/low-stock" element={<InventoryLowStockPage />} />
           <Route path="inventory/new" element={<InventoryFormPage />} />
           <Route path="inventory/:id/edit" element={<InventoryFormPage />} />
           
@@ -93,6 +97,8 @@ function App() {
           
           {/* Purchase Orders */}
           <Route path="purchase-orders" element={<PurchaseOrderListPage />} />
+          <Route path="purchase-orders/new" element={<PurchaseOrderFormPage />} />
+          <Route path="purchase-orders/:id" element={<PurchaseOrderDetailPage />} />
           
           {/* People */}
           <Route path="people" element={<PeopleListPage />} />
